@@ -1,0 +1,23 @@
+name: 功能建议 / Feature request
+description: 说明想完成的工作及当前遇到的困难。
+title: "[Feature] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: 使用场景 / Use case
+      description: 说明工作模式、当前操作和困难。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果 / Desired outcome
+      description: 描述所需的操作、可观察的结果或输出。
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: 可共享示例 / Shareable example
+      description: 若能用内置模板说明，请写明模板、布局及相关输入。

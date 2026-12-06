@@ -1,0 +1,1362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "revision": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "open4",
+            "open6",
+            "open8"
+          ]
+        },
+        "dimensions_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "visualToBody": {
+          "type": "object",
+          "properties": {
+            "translation_m": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "quaternion": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "scaleToMeters": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000000
+            }
+          },
+          "required": [
+            "translation_m",
+            "quaternion",
+            "scaleToMeters"
+          ],
+          "additionalProperties": false
+        },
+        "thrusterVisualScale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        },
+        "visual": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "base64": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 69905068
+            }
+          },
+          "required": [
+            "name",
+            "sha256",
+            "base64"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "assetId",
+        "template",
+        "dimensions_m",
+        "visualToBody"
+      ],
+      "additionalProperties": false
+    },
+    "vehicle": {
+      "type": "object",
+      "properties": {
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000
+        },
+        "volume_m3": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "cgBody_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "cbBody_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "inertiaAtCg_kgm2": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "addedMass": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "linearDrag": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "quadraticDrag": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 6,
+          "maxItems": 6
+        },
+        "referenceLength_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000
+        },
+        "sources": {
+          "type": "object",
+          "properties": {
+            "mass": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "volume": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "cg": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "cb": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "inertia": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "addedMass": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "linearDrag": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "quadraticDrag": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            },
+            "referenceLength": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mass",
+            "volume",
+            "cg",
+            "cb",
+            "inertia",
+            "addedMass",
+            "linearDrag",
+            "quadraticDrag",
+            "referenceLength"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mass_kg",
+        "volume_m3",
+        "cgBody_m",
+        "cbBody_m",
+        "inertiaAtCg_kgm2",
+        "addedMass",
+        "linearDrag",
+        "quadraticDrag",
+        "referenceLength_m",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "rho_kgm3": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000
+        },
+        "g_mps2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000000
+        },
+        "currentWorld_mps": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "assumed",
+                "measured",
+                "cfd",
+                "cad",
+                "literature",
+                "analytical"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "kind",
+            "confidence",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "rho_kgm3",
+        "g_mps2",
+        "currentWorld_mps",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "layouts": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "thrusters": {
+            "maxItems": 32,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "rBody_m": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "dBody": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "min_N": {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 0
+                },
+                "max_N": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "command_N": {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                "visualScale": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 3
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "assumed",
+                        "measured",
+                        "cfd",
+                        "cad",
+                        "literature",
+                        "analytical"
+                      ]
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "confidence",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "rBody_m",
+                "dBody",
+                "min_N",
+                "max_N",
+                "enabled",
+                "command_N",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "thrusters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "layoutId": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "initial": {
+              "type": "object",
+              "properties": {
+                "positionWorld_m": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "quaternion": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "velocityBody": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 6,
+                  "maxItems": 6
+                }
+              },
+              "required": [
+                "positionWorld_m",
+                "quaternion",
+                "velocityBody"
+              ],
+              "additionalProperties": false
+            },
+            "externalBody": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "target": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                }
+              ],
+              "items": false,
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "dt_s": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 0.05
+            },
+            "duration_s": {
+              "type": "number",
+              "minimum": 0.001,
+              "maximum": 600
+            },
+            "input": {
+              "type": "string",
+              "enum": [
+                "constant",
+                "step",
+                "velocity_control"
+              ]
+            },
+            "stepAt": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 600000
+            },
+            "motion": {
+              "type": "object",
+              "properties": {
+                "targetVelocityBody_mps": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": -100000000,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "maxAcceleration_mps2": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000000
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100000000
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                "targetYawRate_radps": {
+                  "type": "number",
+                  "minimum": -100000000,
+                  "maximum": 100000000
+                },
+                "attitudeMode": {
+                  "type": "string",
+                  "enum": [
+                    "level",
+                    "near-level"
+                  ]
+                },
+                "useEmpiricalHydrodynamics": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "targetVelocityBody_mps",
+                "maxAcceleration_mps2",
+                "targetYawRate_radps",
+                "attitudeMode"
+              ],
+              "additionalProperties": false
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "assumed",
+                    "measured",
+                    "cfd",
+                    "cad",
+                    "literature",
+                    "analytical"
+                  ]
+                },
+                "confidence": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "kind",
+                "confidence",
+                "note"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "layoutId",
+            "initial",
+            "externalBody",
+            "target",
+            "dt_s",
+            "duration_s",
+            "input",
+            "stepAt",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "items": false,
+      "minItems": 1,
+      "maxItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "name",
+    "revision",
+    "geometry",
+    "vehicle",
+    "environment",
+    "layouts",
+    "scenarios"
+  ],
+  "additionalProperties": false
+}

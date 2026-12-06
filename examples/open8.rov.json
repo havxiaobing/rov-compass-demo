@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 1,
+  "projectId": "example-open8",
+  "name": "八推进器开放式 ROV",
+  "revision": 1,
+  "geometry": {
+    "assetId": "open8",
+    "template": "open8",
+    "dimensions_m": [
+      0.72,
+      0.52,
+      0.38
+    ],
+    "visualToBody": {
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "quaternion": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "scaleToMeters": 1
+    }
+  },
+  "vehicle": {
+    "mass_kg": 17,
+    "volume_m3": 0.017,
+    "cgBody_m": [
+      0,
+      0,
+      0
+    ],
+    "cbBody_m": [
+      0,
+      0,
+      0.0475
+    ],
+    "inertiaAtCg_kgm2": [
+      [
+        0.48,
+        0,
+        0
+      ],
+      [
+        0,
+        0.75,
+        0
+      ],
+      [
+        0,
+        0,
+        0.91
+      ]
+    ],
+    "addedMass": [
+      4.08,
+      9.350000000000001,
+      11.05,
+      0.096,
+      0.22499999999999998,
+      0.36400000000000005
+    ],
+    "linearDrag": [
+      4,
+      6,
+      8,
+      0.32,
+      0.5,
+      0.6
+    ],
+    "quadraticDrag": [
+      12,
+      18,
+      24,
+      0.6,
+      0.8,
+      1
+    ],
+    "referenceLength_m": 0.72,
+    "sources": {
+      "mass": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "volume": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "cg": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "cb": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "inertia": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "addedMass": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "linearDrag": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "quadraticDrag": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      },
+      "referenceLength": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "原创合成示例，未经实艇标定"
+      }
+    }
+  },
+  "environment": {
+    "rho_kgm3": 1000,
+    "g_mps2": 9.81,
+    "currentWorld_mps": [
+      0,
+      0,
+      0
+    ],
+    "source": {
+      "kind": "assumed",
+      "confidence": "low",
+      "note": "静止淡水示例，均匀密度"
+    }
+  },
+  "layouts": [
+    {
+      "id": "layout-a",
+      "name": "A · 原始布局",
+      "thrusters": [
+        {
+          "id": "T01",
+          "name": "艏左水平",
+          "rBody_m": [
+            0.22319999999999998,
+            0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T02",
+          "name": "艏右水平",
+          "rBody_m": [
+            0.22319999999999998,
+            -0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T03",
+          "name": "艉左水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T04",
+          "name": "艉右水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            -0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T05",
+          "name": "艏左垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T06",
+          "name": "艏右垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T07",
+          "name": "艉左垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T08",
+          "name": "艉右垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "layout-b",
+      "name": "B · 水平推进器上移",
+      "thrusters": [
+        {
+          "id": "T01",
+          "name": "艏左水平",
+          "rBody_m": [
+            0.22319999999999998,
+            0.2444,
+            0
+          ],
+          "dBody": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T02",
+          "name": "艏右水平",
+          "rBody_m": [
+            0.22319999999999998,
+            -0.2444,
+            0
+          ],
+          "dBody": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T03",
+          "name": "艉左水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            0.2444,
+            0
+          ],
+          "dBody": [
+            0.7071067811865476,
+            0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T04",
+          "name": "艉右水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            -0.2444,
+            0
+          ],
+          "dBody": [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T05",
+          "name": "艏左垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T06",
+          "name": "艏右垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T07",
+          "name": "艉左垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T08",
+          "name": "艉右垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "layout-c",
+      "name": "C · 喷流向外偏转",
+      "thrusters": [
+        {
+          "id": "T01",
+          "name": "艏左水平",
+          "rBody_m": [
+            0.22319999999999998,
+            0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.5000000000000001,
+            -0.8660254037844386,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T02",
+          "name": "艏右水平",
+          "rBody_m": [
+            0.22319999999999998,
+            -0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.5000000000000001,
+            0.8660254037844386,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T03",
+          "name": "艉左水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.5000000000000001,
+            0.8660254037844386,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T04",
+          "name": "艉右水平",
+          "rBody_m": [
+            -0.22319999999999998,
+            -0.2444,
+            -0.05
+          ],
+          "dBody": [
+            0.5000000000000001,
+            -0.8660254037844386,
+            0
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 5,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T05",
+          "name": "艏左垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T06",
+          "name": "艏右垂向",
+          "rBody_m": [
+            0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T07",
+          "name": "艉左垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        },
+        {
+          "id": "T08",
+          "name": "艉右垂向",
+          "rBody_m": [
+            -0.19440000000000002,
+            -0.16640000000000002,
+            0.015
+          ],
+          "dBody": [
+            0,
+            0,
+            1
+          ],
+          "min_N": -21,
+          "max_N": 28,
+          "enabled": true,
+          "command_N": 0,
+          "source": {
+            "kind": "assumed",
+            "confidence": "low",
+            "note": "原创合成示例，未经实艇标定"
+          }
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-1",
+      "layoutId": "layout-a",
+      "initial": {
+        "positionWorld_m": [
+          0,
+          0,
+          -5
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "velocityBody": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "externalBody": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "target": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dt_s": 0.01,
+      "duration_s": 30,
+      "input": "constant",
+      "stepAt": 100,
+      "source": {
+        "kind": "assumed",
+        "confidence": "low",
+        "note": "可复现实验输入"
+      }
+    }
+  ]
+}

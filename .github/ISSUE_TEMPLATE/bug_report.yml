@@ -1,0 +1,31 @@
+name: Bug 报告 / Bug report
+description: 报告错误读数、异常或无法完成的操作。
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 版本与运行方式 / Version and delivery
+      placeholder: v1.2.1-beta, Pages or offline HTML
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统与浏览器版本 / OS and browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请写明模板、布局、工作模式和关键输入。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实测 / Expected and actual behavior
+      description: 对力、力矩或深度，请注明参考点、坐标系和单位。附件请使用可公开的合成工程。
+    validations:
+      required: true
