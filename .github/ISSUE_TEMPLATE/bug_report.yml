@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: 版本与运行方式 / Version and delivery
-      placeholder: v1.2.1-beta, Pages or offline HTML
+      placeholder: v1.3.0, Pages or offline HTML
     validations:
       required: true
   - type: input

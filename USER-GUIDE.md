@@ -1,31 +1,70 @@
-# ROV Compass 用户指南
+# ROV Compass v1.3.0 用户指南
 
-## 从六推示例开始
+从一块已知长度的底板开始。先量准外观，再用同一套 CAD 基准填写推进器和重浮心坐标。网页和离线 HTML 都在浏览器中处理文件。建议桌面版 Edge 或 Chromium，开启 WebGL 2。
 
-| 工作模式 | 操作 | 看什么 |
+## 第一次导入
+
+1. **准备文件。** 在 SolidWorks 中激活目标构型，导出包含所有目标零件的单文件 STEP，优先试 AP214 或 AP242。只需外形时可用二进制 STL。打开「导入 → 导入三维模型 / STEP」，也可直接拖进工作台。OBJ 的 MTL、glTF 的 BIN 与主文件一起选。
+2. **核对尺寸和轴向。** STEP 先用标准离散精度。核对预览中 X、Y、Z 尺寸和三个不共线的安装标记。若 550 mm 底板显示为 550 000 mm，先检查长度单位。可选 mm、cm、m、inch，比例默认 1。沿机体轴每次旋转 ±90°，用右下角坐标架验证 X 前、Y 左、Z 上。勾选叠加项可查看原工程的推进器、标记和载荷。「重置预览」还原导入默认项，「取消」退出且保留原工程。
+3. **确认外观并填写物性。** 默认保留原布局、工况和物理参数。取消保留会把这些内容恢复为当前模板的演示值，确认前请先备份。在机体建模和静态配平中输入整艇质量 kg、实际排水体积 L、CG 和 CB 坐标以及关于 CG 的惯量 kg·m²。用实物核对手工包络，包含突出支架和载荷。
+4. **布置推进器。** 先复制布局。选中推进器，直接填几何中心位置，或用移动、旋转工具。对称布置先选通过 CAD 原点的镜像平面并核对搭档 ID。未匹配时可用「镜像复制为新推进器」。核对推力的正方向和正反上限。没有同电压实测曲线时可先用模板演示值观察趋势。
+5. **检查推力和运动。** 打开「载荷」，选中推进器看正推轴和力臂。右侧显示单台和全部推进器的三向力与关于 CG 的三向力矩。切换到运动仿真，先单步核对初始帧，再运行并查看时间历程、诊断和出水提示。顶部五步引导可随时关闭，在帮助中重新打开。
+
+### 纵摇矩为何随高度变化
+
+用机体 FLU 表示，力矩为从重心指向安装点的向量与推力的叉乘。纵摇分量 **My = Δz Fx − Δx Fz**。例如水平推力向前 20 N，作用线在 CG 下方 50 mm，My 为 −1.00 N·m，艇首有抬起趋势。保持方向和推力，移至 CG 高度可使这一项归零。若推力带有竖向分量，还需考虑 −Δx Fz。正 My 对应低头。这里显示的是推进器小计，全艇运动还受到重力、浮力和水动力等影响。
+
+## 分清五个基准
+
+| 名称 | 用途 |
+|---|---|
+| 文件原点 | CAD 导出时保留的零点。与工程基准一致时选它 |
+| 包围盒中心 | 三轴最大值和最小值的中点，适合快速居中 |
+| 几何中心 | 各三角面的形心按表面积加权。重叠面、内部面和离散精度均可影响它 |
+| 重心 CG | 从同一构型的质量属性或实测值填写，作为力矩和运动状态参考点 |
+| 浮心 CB | 对应实际排水体积的形心，须考虑进水空间和密封结构 |
+
+选中的外观基准映射到工程 CAD 原点。推进器、CG 和 CB 均相对该原点填写。世界坐标 ENU 的 Z = 0 为自由液面。位置记录的是重心在世界坐标中的位置，体速度以重心为参考。工程用 SI，旋转使用机体到世界的 Hamilton xyzw。外观的平移、旋转、轻量化或隐藏都不会修改计算用的包络、CG、CB、质量、排水或惯量。
+
+## 格式选择
+
+| 文件 | 支持范围 | 单位与限制 |
 |---|---|---|
-| 1 机体建模 | 打开「工程库」，选择六推模板。设置质量、排水、惯量、水动力与初始水深。用「几何资源」预览外观和 CAD 参考原点。 | 模型最高点距水面，以及重心的世界 Z。 |
-| 2 静态配平 | 编辑重心 CG 与浮心 CB，比较无推力平衡姿态。按需试算推进器正浮配平。 | 净浮力、平衡分支、所需推力和可行性。 |
-| 3 推进器布局 | 复制布局，调整推进器中心、方向与双向推力界限。用「布局对比」保持目标 `Fx = 20 N`。 | 关于 CG 的纵摇矩、分配残差、饱和、垂向与侧向控制余量。 |
-| 4 运动仿真 | 选恒定、阶跃或目标速度／加速度正浮保持工况。运行、暂停或单步，然后打开「时间历程」。 | 位姿、深度、各推进器推力、出水与数值诊断。A/B 对比用同一工况。 |
+| STEP / STP | 含几何的纯文本 ISO 10303-21，尽量保留装配路径、颜色和安装关系。可选粗略、标准、精细 | 原文件单位由 OCCT 处理并统一输出 mm。预检上限 96 MiB、150 万个等号。无法保留特征树、配合约束和外部引用 |
+| STL | 二进制、ASCII 和多 solid 文本 | 无可靠单位，预选 mm。常规二进制 STL 是单个网格，无完整装配层级 |
+| GLB / glTF | glTF 2.0 静态三角网格。GLB 自含，glTF 使用内嵌数据或同目录显式选择的 BIN | 默认 m，+Y 上、+Z 前。glTF 文本最多 160 MiB。移除内嵌贴图、相机，拒绝远程资源、跨目录引用、动画、蒙皮、稀疏访问器和扩展压缩 |
+| OBJ / MTL | UTF-8 几何、对象、组、多边形、负索引，MTL 的 Kd、d、Tr | 预选 mm。每份 MTL 最多 4 MiB。忽略贴图、UV 和自定义法线。复杂面建议先三角化 |
+| 3MF | 单个内嵌 .model 的 ZIP、组件实例、变换、基础材料和颜色组 | 读取声明单位。压缩包和展开 XML 分别最多 128 MiB。拒绝外链、加密、多模型与 ZIP64。部分材质和透明度会丢失 |
+| PLY | ASCII、大小端二进制、三角面、凸四边面、可选法线和 RGB | 预选 mm。最多 300 MiB、1,000 万顶点。顶点在面之前，纯点云应先重建网格 |
 
-在视口选中推进器后，用「移动」或「旋转」编辑，也可直接修改属性值。复制布局便于回到基准。推力用 N 或 kgf 显示，几何长度可用 mm 或 m 显示。
+SLDPRT 和 SLDASM 需要原生几何内核以及正确的引用、构型和版本信息。请先从 CAD 软件导出交换格式，改扩展名不会转换文件。
 
-## 文件和保存
+一次选择一个主模型及配套附件，总计最多 65 个文件、384 MiB。通用预算包括 800 万三角面、2,400 万顶点、1 万个网格、448 MiB 几何缓冲及打包限制。特定格式还可能更早达到上限。解析超过 180 秒会停止。以上是资源防护阈值，能否打开取决于拓扑、内存、显卡和浏览器配额。
 
-- `*.rov.json` 保存可编辑工程。通过顶栏「导入」和「导出」交换工程。
-- `*.run.json` 保存冻结工程及指令记录。由顶栏导入以复算，在「时间历程」导出。CSV 适用于外部绘图，列名给出坐标和单位。
-- 几何入口接受 50 MiB 以内的自含静态三角网格 GLB。内嵌纹理与相机在导入时剥离，物理参数在工作台单独输入。工程／运行 JSON 限额为 80 MiB，两种文件都可能携带导入的几何。
-- 「保存」写入当前浏览器来源的 IndexedDB。迁移浏览器、切换站点和离线文件或清除数据前，导出工程 JSON。公开反馈请用内置合成示例。
+STEP 标准档相对弦差系数 0.001、角偏差 0.45 rad。粗略用 0.004 和 0.8 rad，精细用 0.00025 和 0.2 rad。大装配可先简化螺纹和紧固件、按子装配分批导出，必要时改用二进制 STL。尺寸提醒使用 0.08–5 m 的示例最长边范围，超出时请自行核实。
 
-## 计算口径和范围
+## 查看、替换与删除
 
-工程用 SI。机体 FLU 为前、左、上，世界 ENU 为东、北、上。Hamilton 四元数按 `xyzw` 存储，将机体向量旋到世界。推进器中心相对 CAD 原点，合力矩与运动状态参考 CG。正纵摇矩为低头，水面参考高度为世界 `Z = 0`。
+- 进入「模型管理与 CAD 对齐」。用不透明度滑块检查内部安装位置。装配树可折叠分组、搜索路径、切换整组或单个网格的可见性。选中零件时显示完整路径。相同名称的相邻路径可能归在同组，可按网格编号核对。显示尺寸始终针对完整外观。任意角度微调后标为包围盒上界。
+- 均衡模式适合普通笔记本，大网格交互时优先使用简化网格，通常在停止操作后恢复。性能优先会持续使用可用的简化网格并降低像素比。对高度重叠的重复面，均衡模式也可能保持简化。原始精度用于核对细节。简化受网格分布影响，细杆、小孔、锐边和顶点色可能暂时丢失。
+- 「替换模型」可再次预览。「使用内置几何」删除自定义外观并恢复模板外观，保留物理设计。删除动作可撤销，因此操作系统占用不会立刻回到初始值。需要彻底清除本机副本时，先备份，再清理工程库、相关标签页和该来源的浏览器数据。
 
-模型采用全浸没刚体、均匀定常来流、重浮力、对角附加质量以及线性与二次阻尼。Worker 用固定步 RK4 积分，默认步长 0.01 s。出现出水提示时，计算继续使用全浸没假设。尾流、系缆、碰撞、电机功耗、执行器瞬态及机械臂运动不在本版模型内。实际艇的定量对比需要同构型的质量、排水、惯量、推力曲线和水动力标定数据。
+## 保存、迁移和隐私
+
+- 「保存」使用当前浏览器来源的 IndexedDB。确认导入后才将外观随工程保存在本机。短期的标签页恢复草稿保留数值和外观摘要。多标签冲突会保留副本。如果只显示会话内保存，请立即导出并保留原模型。
+- 小型网格会内嵌到工程 JSON 中。符合旧版校验的 GLB 内嵌上限是 50 MiB，其他格式按转换后的网格判定，内嵌上限 12 MiB。超过内嵌预算的网格作为本机附件保存。**换机时请同时保留原模型、配套文件和 STEP 精度。** 导入 JSON 后若提示缺少附件，可重选同一份模型，摘要、格式和解析单位匹配时可恢复对齐和显示。外部 JSON 无法仅凭摘要调用本机其他工程的网格。
+- 工程 JSON 可编辑，运行配方 JSON 可重新计算，时间历程可导出 CSV。工程和运行 JSON 导入限额 80 MiB。分享前请检查文件是否包含几何、名称、尺寸及实验参数。反馈问题请用合成样本。
+- 浏览器只在首次需要 STEP 解析时从站点获取同源库文件，后续按浏览器缓存策略复用。离线单文件内含压缩库，可断网打开。程序不上传 CAD 文件，也没有云端账户。不同来源或文件路径的本机存储可能分开。
+- 可读入 v1.2.3 工程。旧版使用严格的工程结构，可能拒绝含新版外观字段的文件。回退前在工程副本上「使用内置几何」，导出单独的工程 JSON 并用旧程序核对。保留原版备份。
+
+## 使用边界
+
+全浸没低阶六自由度模型采用固定步 RK4，默认步长 0.01 s。手工包络和推进器中心用于出水检查。出水后仍按全浸没假设计算，结果只供观察。示例参数均为合成或演示值。定量预测仍需同构型的测量数据。未模拟碰撞、系缆、执行器瞬态、尾流耦合或完整六自由度水动力系数。
+
+STEP 功能使用 Open CASCADE Technology 7.6.1 和 occt-import-js 0.0.23。[第三方许可与替换说明](https://havxiaobing.github.io/rov-compass-demo/THIRD-PARTY-NOTICES.txt) · [离线版与两份第三方库源包](https://github.com/havxiaobing/rov-compass-demo/releases/tag/v1.3.0)
 
 ## English quick start
 
-Open the project library (工程库), select the six-thruster example (六推进器开放式 ROV), and choose thruster layout (推进器布局). Compare layouts A and B at 20 N forward force. The pitching moment about the CG is about −1.00 N·m for A and 0.00 N·m for B. Negative pitch moment is nose-up in body FLU.
+Open a six-thruster example in 工程库. Drag in a self-contained STEP or STL file and check a known length and the FLU axes. Select 确认导入 to apply the visual. Enter mass, displacement, CG and CB separately. In 推进器布局, move a forward 20 N thrust line from 50 mm below CG to CG height. The pitch moment changes from −1 to 0 N·m. Use 运动仿真 to step the model and 时间历程 to inspect results.
 
-Switch to motion simulation (运动仿真), run a constant or step input, then open the time history (时间历程). Export a project for editing, a run JSON for replay, or CSV for plots. Save writes to the current browser’s IndexedDB. For offline use, download and open the standalone HTML in a desktop WebGL 2 browser. The rigid-body model assumes full submersion and a uniform steady current, with diagonal added mass and damping. The built-in parameters are synthetic. [Report feedback](https://github.com/havxiaobing/ROV-COMPASS-demo/issues)
+Files are parsed locally. Large geometry stays in browser storage. Keep the original model with its companion files and your exported project JSON. Use the standalone HTML for offline work. The example inputs are synthetic and require calibration for a real vehicle.

@@ -1,26 +1,27 @@
-# ROV Compass v1.2.1 Beta
+# ROV Compass v1.3.0 · 模型导入与工程易用性
 
-**[打开网页 / Open the web app](https://havxiaobing.github.io/rov-compass-demo/)** · [反馈 / Feedback](https://github.com/havxiaobing/ROV-COMPASS-demo/issues)
+[在线工作台](https://havxiaobing.github.io/rov-compass-demo/) · [用户指南](https://github.com/havxiaobing/rov-compass-demo/blob/v1.3.0/USER-GUIDE.md) · [下载离线 HTML](https://github.com/havxiaobing/rov-compass-demo/releases/download/v1.3.0/ROV-COMPASS.html)
 
-## 简体中文
+## 从 SolidWorks 装配到受力分析
 
-ROV Compass 将机体建模、静态配平、推进器布局和六自由度运动仿真放在同一个浏览器工作台中。首轮 Beta 可从四推、六推、八推合成示例开始。
+导出包含几何的 STEP / STP，拖入工作台，选择曲面精度。先用已知长度和三个标记点核对方向及原点。确认后输入质量、重心、排水体积和浮心，再选择推进器，观察高度变化怎样改变关于重心的纵摇矩。顶部五步引导可随时关闭。
 
-- 工程／运行 JSON 与视觉 GLB 分开导入。支持 50 MiB 以内自含静态三角网格。几何窗口可移动和缩放，并可预览 CAD 参考原点。
-- 机体建模区分模型最高点距水面与重心的世界 Z。可直接编辑 CG／CB 坐标，查看无推力平衡和主动正浮配平。
-- 推进器布局支持 CAD 平面对称、全局推力界限和推进器显示比例。恒定与阶跃工况能逐台核对目标保持推力。
-- 时间历程支持回放、对比、CSV 与运行 JSON 导出。
+- **模型导入**　新增二进制和 ASCII STL、glTF + BIN、OBJ + MTL、STEP / STP、3MF 和 PLY，保留 GLB。支持拖放、阶段进度、取消、重试和原场景恢复。SLDPRT、SLDASM 需先导出交换格式。
+- **装配管理**　预览长宽高、文件单位、±90° 旋转、缩放和对齐点。可切换装配分组及零件显隐、不透明度、原始精度、均衡或性能优先。替换时默认保留现有布局及物理参数。
+- **工程反馈**　显示推力作用线、力臂、单台与全部推进器的三向力和关于 CG 的力矩。复用 v1.2.3 的计算核心、坐标约定、示例参数和固定步 RK4。导入外观不会自动决定质量、惯量、重心、排水、浮心或全浸没判据。示例供趋势分析，未进行实艇标定。
 
-从 Assets 下载 `ROV-COMPASS.html`，在支持 WebGL 2 的桌面浏览器中打开。核对 `SHA256SUMS.txt` 时，Windows 可用 `Get-FileHash .\ROV-COMPASS.html -Algorithm SHA256`，Linux 可用 `sha256sum -c SHA256SUMS.txt`。
+## 性能与限制
 
-界面为简体中文。内置动力学参数是合成值，实艇幅值需以测量标定。出水后仍沿用全浸没方程。尾流、系缆、碰撞与活动机械臂均在本版建模范围之外。
+在 i5-13500H、Iris Xe 集显、约 19.5 GiB 内存、Edge 159、1366 × 768 的离线测试中，五档合成二进制 STL 均可导入。约 100 / 200 / 300 MiB 的首个可交互预览分别用时 1.79 / 3.66 / 6.04 秒。约 100 MiB GLB、103 MiB OBJ 和 3.38 MiB 的 523 件合成 STEP 装配分别为 1.63、7.35 和 8.86 秒。均衡模式下，8 个样本各连续旋转约 3.2 秒，平均约 60 FPS。每档单次测试，未覆盖真实大型 ROV 装配或 12–16 GiB 真机。大模型确认和上传到显卡时仍可能短暂停顿。
 
-## English
+一次最多 384 MiB 文件、800 万三角面和 1 万个网格。STEP 预检上限 96 MiB，3MF 包与展开 XML 各限 128 MiB，PLY 限 300 MiB。拓扑、文件结构、内存和浏览器存储配额都会影响能否导入。大装配建议先去掉不必要的螺纹和紧固件，按子装配导出。
 
-This beta combines vehicle setup, hydrostatic trim, thruster layout and six-degree-of-freedom simulation in one browser workbench. Try the built-in four-, six- or eight-thruster examples.
+## 迁移与隐私
 
-- Separate project/run JSON and visual GLB imports. Preview the CAD datum and load self-contained static meshes up to 50 MiB.
-- Compare vehicle-top clearance and CG elevation. Adjust CG and CB, inspect passive equilibrium and check powered level trim.
-- Mirror thrusters across CAD planes and edit common force limits. Inspect per-thruster targets, replay runs and export CSV or run JSON.
+程序在本机处理模型。小型几何可随工程和运行记录导出，分享前请核对内容。**大网格只保存在当前浏览器的工程附件中。** 请把原模型、配套文件和 STEP 精度与导出 JSON 一起留存。迁移后重新选择同一模型即可尝试恢复对齐。旧版工程可导入。若需回退，请保留旧备份，或在副本中恢复内置几何后另行导出。
 
-Download `ROV-COMPASS.html` from Assets and open it in a desktop WebGL 2 browser. Compare its SHA-256 with `SHA256SUMS.txt` from the same release. The interface is in Simplified Chinese. The examples use synthetic parameters. After a surface breach warning, the solver continues with its fully submerged model.
+## 离线版与第三方库
+
+直接下载 `ROV-COMPASS.html`，用桌面 WebGL 2 浏览器打开。用 `SHA256SUMS.txt` 核对下载。HTML 的 SHA-256 为 `f2d8f0330f07aeac4e4e61221d1eb3577c2cfe135f598366dfd2ea99254a80cd`。
+
+STEP 解析使用 Open CASCADE Technology 7.6.1（LGPL 2.1，含 OCCT 例外）和 occt-import-js 0.0.23（LGPL 2.1）。[第三方声明与替换方法](https://havxiaobing.github.io/rov-compass-demo/THIRD-PARTY-NOTICES.txt)和两份对应库源包随版本提供。普通使用只需 HTML。

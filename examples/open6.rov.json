@@ -6,6 +6,11 @@
   "geometry": {
     "assetId": "open6",
     "template": "open6",
+    "envelopeCenterBody_m": [
+      0,
+      0,
+      0
+    ],
     "dimensions_m": [
       0.64,
       0.46,

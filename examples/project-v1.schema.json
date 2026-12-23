@@ -6,6 +6,25 @@
       "type": "number",
       "const": 1
     },
+    "importOrigin": {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "projectId",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
     "projectId": {
       "type": "string",
       "pattern": "^[a-zA-Z0-9_-]{1,80}$"
@@ -34,6 +53,29 @@
             "open6",
             "open8"
           ]
+        },
+        "envelopeCenterBody_m": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            },
+            {
+              "type": "number",
+              "minimum": -100000000,
+              "maximum": 100000000
+            }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
         },
         "dimensions_m": {
           "type": "array",
@@ -129,6 +171,92 @@
           "type": "number",
           "minimum": 0.1,
           "maximum": 3
+        },
+        "model": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "bytes": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 402653184
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "stl",
+                "step",
+                "stp",
+                "glb",
+                "gltf",
+                "obj",
+                "3mf",
+                "ply"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "mm",
+                "cm",
+                "m",
+                "inch"
+              ]
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "display": {
+              "type": "object",
+              "properties": {
+                "visible": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0.05,
+                  "maximum": 1
+                },
+                "quality": {
+                  "type": "string",
+                  "enum": [
+                    "original",
+                    "balanced",
+                    "performance"
+                  ]
+                },
+                "hidden": {
+                  "maxItems": 10000,
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9999
+                  }
+                }
+              },
+              "required": [
+                "visible",
+                "opacity",
+                "quality",
+                "hidden"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "name",
+            "bytes",
+            "format",
+            "sha256",
+            "display"
+          ],
+          "additionalProperties": false
         },
         "visual": {
           "type": "object",

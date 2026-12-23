@@ -1,0 +1,8 @@
+* text=auto eol=lf
+assets/* -text
+assets/occt-import-js-*.js binary
+*.wasm binary
+index.html -text
+THIRD-PARTY-NOTICES.txt -text
+examples/* -text
+compass.svg -text

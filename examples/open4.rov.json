@@ -6,6 +6,11 @@
   "geometry": {
     "assetId": "open4",
     "template": "open4",
+    "envelopeCenterBody_m": [
+      0,
+      0,
+      0
+    ],
     "dimensions_m": [
       0.48,
       0.33,
